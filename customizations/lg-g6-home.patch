@@ -1,8 +1,8 @@
 diff --git a/docs/dashboard/home.md b/docs/dashboard/home.md
-index a3ab0b22..1545d301 100644
+index 100e8c07..afae688f 100644
 --- a/docs/dashboard/home.md
 +++ b/docs/dashboard/home.md
-@@ -246,7 +246,7 @@ When opening a channel from the Internet TV row or live preview, playback opens
+@@ -248,7 +248,7 @@ When opening a channel from the Internet TV row or live preview, playback opens
  
  ### Electronic Programme Guide (EPG)
  
@@ -11,16 +11,16 @@ index a3ab0b22..1545d301 100644
  
  ![The guide on a G3](../screenshots/iptv-home-guide.jpg)
  
-@@ -480,7 +480,7 @@ The Home tab's **Home customisation** section holds what applies to whichever Ho
+@@ -483,7 +483,7 @@ The Home tab's **Home customisation** section holds what applies to whichever Ho
  
  * While Glasshouse Home is on:
-     * **Starting up:** Open Home at power-on, Hide LG's Home while the TV starts.
+     * **Starting up:** Open Home at power-on, Reopen Home after a wake, Hide LG's Home while the TV starts.
 -    * **Layout:** Alternative View, Rows along the bottom.
 +    * **Layout:** Alternative View, Spotlight View, Spotlight View font, Rows along the bottom.
-     * **Shown on Home:** Clock and date, Last watched, App count, App labels, CEC addresses, Channel logos, Weather, Remote battery, Picture details.
+     * **Shown on Home:** Clock and date, Last watched, App count, App labels, Apps as cards, Card transparency, Pulse on the app in focus, Sound when moving, CEC addresses, Weather, Remote battery, Picture details.
      * **Live preview:** Live preview, with Preview sound, Keep the preview on, Preview in the tile and Preview size once it is on.
      * **Search.**
-@@ -502,6 +502,8 @@ The **Layout** section configures the on-screen placement of rows and status ele
+@@ -507,6 +507,8 @@ The **Layout** section configures the on-screen placement of rows and status ele
  
      ![Glasshouse Home with the clock off and the rows along the bottom](../screenshots/home-bottom.jpg)
  
@@ -30,10 +30,10 @@ index a3ab0b22..1545d301 100644
  
      ![Glasshouse Home in Alternative View with the rows along the bottom](../screenshots/home-alternative.jpg)
 diff --git a/scripts/check-dashboards.js b/scripts/check-dashboards.js
-index 9ad19f50..5e575310 100755
+index 2b6cd669..183ed516 100755
 --- a/scripts/check-dashboards.js
 +++ b/scripts/check-dashboards.js
-@@ -1291,6 +1291,75 @@ async function visitHomePreviewOptions(browser, base, problems) {
+@@ -1293,6 +1293,75 @@ async function visitHomePreviewOptions(browser, base, problems) {
    await page.close();
  }
  
@@ -109,17 +109,17 @@ index 9ad19f50..5e575310 100755
  // Each animated background draws, the pictures step aside, and Off puts them back.
  async function visitHomeAnimations(browser, base, problems) {
    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-@@ -4642,7 +4711,7 @@ function groups(web, tv) {
+@@ -4785,7 +4854,7 @@ function groups(web, tv) {
      { job: 'tabs', tabs: web.map(t => ({ path: '/?tab=' + t, label: 'web ' + t })), visits: [visitHomeAnimations, visitHuesyncSettings, visitInputsAndRemote, visitAdblockCards, visitSaverEntitySlots, visitRemoteView] },
      { job: 'tabs', tabs: tv.map(t => ({ path: '/assets/dashboard.html?tab=' + t, label: 'TV ' + t })),
        visits: [visitTvDashboard, visitTvAudio, visitTvPictureWrites, visitPictureUnavailable, visitTvNonOled, visitTvHuesync] },
--    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarBesideHome, visitHomeBarScroll, visitHomeUpDown, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
-+    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomeG6Layout, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarBesideHome, visitHomeBarScroll, visitHomeUpDown, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
+-    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarBesideHome, visitHomeBarScroll, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
++    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomeG6Layout, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarBesideHome, visitHomeBarScroll, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
      { job: 'home', tabs: [], visits: [visitHomeArrangement, visitHomeVisibility, visitHomeColours, visitHomeInputsEditor, visitHomeEditor,
-       visitHomeRecentsHidden, visitHomeUploads, visitHomeShuffle, visitHomeLauncher, visitHomeReadiness, visitAudioOverride, visitHomeRecents, visitHomeGuide,
+       visitHomeRecentsHidden, visitHomeSaverWake, visitHomeUploads, visitHomeShuffle, visitHomeLauncher, visitHomeReadiness, visitAudioOverride, visitHomeRecents, visitHomeGuide,
        visitHomeFadeAndInputs] },
 diff --git a/server/assets/dashboard.html b/server/assets/dashboard.html
-index 34b566d9..a1041e66 100644
+index 70605cb4..46ecf4cf 100644
 --- a/server/assets/dashboard.html
 +++ b/server/assets/dashboard.html
 @@ -1307,6 +1307,14 @@ function glasshouseHomeRows(d) {
@@ -149,7 +149,7 @@ index 34b566d9..a1041e66 100644
        var wxOrder = ['off', 'ha', 'internet'];
        var wxAt = wxOrder.indexOf((homeData && homeData.layout && homeData.layout.weather) || 'ha');
 diff --git a/server/assets/home.html b/server/assets/home.html
-index 0984bfa7..2dc7c580 100644
+index 5713dd2b..e1025bfd 100644
 --- a/server/assets/home.html
 +++ b/server/assets/home.html
 @@ -17,6 +17,14 @@
@@ -167,7 +167,7 @@ index 0984bfa7..2dc7c580 100644
  *{margin:0;padding:0;box-sizing:border-box}
  html,body{height:100%;background:#000;overflow:hidden}
  body{font-family:'Manrope',sans-serif;color:#ece7df;-webkit-font-smoothing:antialiased;cursor:default}
-@@ -205,6 +213,78 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
+@@ -206,6 +214,78 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
  .rows-bottom #rows:before{-webkit-flex:0 0 auto;flex:0 0 auto;height:100%}
  .rows-bottom #rows:after{-webkit-flex:0 0 0;flex:0 0 0}
  
@@ -246,7 +246,7 @@ index 0984bfa7..2dc7c580 100644
  /* Alternative View (#999): a smaller clock on the right, Last watched to its
     left, and the rows as rounded, translucent tiles, titled only while arranging. */
  .alternative #now{padding:0 90px}
-@@ -786,7 +866,7 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
+@@ -832,7 +912,7 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
    // The remote's keys as webOS reports them to a page.
    var KEY = { left: 37, up: 38, right: 39, down: 40, ok: 13, back: 461, red: 403, green: 404, yellow: 405,
      chUp: 33, chDown: 34, info: 457, play: 415, pause: 19, stop: 413 };
@@ -255,16 +255,7 @@ index 0984bfa7..2dc7c580 100644
    var GUIDE_TILE = 'iptv-guide';
    // Internet TV's Add channels tile: last in its row while arranging, and the row's only tile while it is empty.
    var ADD_TILE = 'iptv-add';
-@@ -794,6 +874,8 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
-   var FOLDER_TILE = 'more-apps';
-   // Tiles per line in the More apps grid: 9 of 176px fill the 1696px between the margins.
-   var FOLDER_COLS = 9;
-+  // Spotlight View's larger app tiles fit seven to a line (its #folderGrid width).
-+  function folderCols() { return layout && layout.g6CustomLayout === true ? 7 : FOLDER_COLS; }
-   // Held this long, OK arranges the tiles rather than opening one.
-   var LONG_PRESS_MS = 800;
-   var BEAT_MS = 5000;
-@@ -885,6 +967,9 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
+@@ -935,6 +1015,9 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
    function dateText(d) {
      var lang = (window.I18N && I18N.lang) ? I18N.lang() : 'en';
      var loc = lang === 'en' ? 'en-US' : lang;
@@ -274,7 +265,7 @@ index 0984bfa7..2dc7c580 100644
      function part(opts) {
        try { return d.toLocaleDateString(loc, opts); } catch (e) { return ''; }
      }
-@@ -978,7 +1063,9 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
+@@ -1028,7 +1111,9 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
      if (kind === 'iptv' && data.sources && data.sources.iptv && (state.arranging || (!out.length && !hasLineup))) {
        out.push({ id: ADD_TILE, add: true, name: t('home.tv.addTitle', 'Add channels') });
      } else if (kind === 'iptv' && (out.length || hasLineup) && !state.arranging) {
@@ -285,7 +276,7 @@ index 0984bfa7..2dc7c580 100644
      }
      return out;
    }
-@@ -2137,6 +2224,8 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
+@@ -2249,6 +2334,8 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
    // Medium or Large beside the clock; in the tile, the tile sets its size.
    function previewSizeClass() {
      if (!layout || layout.livePreview !== true || layout.previewInTile === true) return '';
@@ -294,36 +285,20 @@ index 0984bfa7..2dc7c580 100644
      return layout.previewSize === 'medium' ? ' pv-medium' : layout.previewSize === 'large' ? ' pv-large' : '';
    }
  
-@@ -2144,7 +2233,7 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
+@@ -2256,7 +2343,7 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
      $('stage').className = (state.arranging ? 'arranging' : '') + (recents.open ? ' recents' : '') +
        (finder.open ? ' finding' : '') + (finder.typing ? ' typing' : '') + (searchOn() ? '' : ' no-search') + (folder.open ? ' folder' : '') +
        (!layout || layout.showClock === false ? ' no-clock' : '') + (layout && layout.rowsBottom === true ? ' rows-bottom' : '') +
 -      (layout && layout.view === 'alternative' ? ' alternative' : '') + (layout && layout.showAppLabels === false ? ' no-app-labels' : '') +
 +      (layout && layout.view === 'alternative' ? ' alternative' : '') + (layout && layout.g6CustomLayout === true ? ' g6-custom g6-font-' + (layout.g6Font || 'system') + ' g6-pv-' + (layout.previewSize || 'small') : '') + (layout && layout.showAppLabels === false ? ' no-app-labels' : '') +
+       (cardsOn() ? ' cards' : '') + (layout && layout.focusPulse === true ? ' pulse' : '') +
        (player.open ? ' playing' : '') + (adder.open ? ' adding' : '') +
        (adder.open && adder.typing ? ' adtyping' : '') + (guide.open ? ' guiding' : '') + previewSizeClass();
-     // Home Assistant's media player shows IPTV while the guide or a player is up: told at once, not at the next heartbeat.
-@@ -4179,11 +4268,11 @@ body.no-slide #recents,body.no-slide #finder,body.no-slide #folder,body.no-slide
-     if (k === KEY.back) return closeFolder();
-     if (!n) return;
-     if (k === KEY.ok) return openFromFolder(folder.apps[c]);
--    if (k === KEY.left && c % FOLDER_COLS > 0) c--;
--    else if (k === KEY.right && c % FOLDER_COLS < FOLDER_COLS - 1 && c + 1 < n) c++;
--    else if (k === KEY.up && c - FOLDER_COLS >= 0) c -= FOLDER_COLS;
-+    if (k === KEY.left && c % folderCols() > 0) c--;
-+    else if (k === KEY.right && c % folderCols() < folderCols() - 1 && c + 1 < n) c++;
-+    else if (k === KEY.up && c - folderCols() >= 0) c -= folderCols();
-     // Down from above a short last line goes to its last tile.
--    else if (k === KEY.down && Math.floor(c / FOLDER_COLS) < Math.floor((n - 1) / FOLDER_COLS)) c = Math.min(n - 1, c + FOLDER_COLS);
-+    else if (k === KEY.down && Math.floor(c / folderCols()) < Math.floor((n - 1) / folderCols())) c = Math.min(n - 1, c + folderCols());
-     folder.col = c;
-     focusFolder();
-   }
 diff --git a/server/assets/ui.html b/server/assets/ui.html
-index 387e5f37..d378aa09 100644
+index b1aeff4d..698dff19 100644
 --- a/server/assets/ui.html
 +++ b/server/assets/ui.html
-@@ -1400,6 +1400,25 @@
+@@ -1487,6 +1487,25 @@
        </div>
        <div class="prot-status"><button type="button" class="pill idle" id="home-alternative" onclick="homeAlternative()">&mdash;</button></div>
      </div>
@@ -350,12 +325,12 @@ index 387e5f37..d378aa09 100644
        <div class="prot-main">
          <div class="prot-title" data-t="home.rowsBottom">Rows along the bottom</div>
 diff --git a/server/assets/ui/home.js b/server/assets/ui/home.js
-index b160678a..e22907a7 100644
+index 0b4887a3..0e07cd06 100644
 --- a/server/assets/ui/home.js
 +++ b/server/assets/ui/home.js
-@@ -359,8 +359,14 @@ function renderHome() {
-       ? t('home.searchBlockedList', 'Unavailable: the ad blocker\u2019s hosts list blocks {host}, which LG\u2019s search needs, so the search mark is hidden on Glasshouse Home. Take {host} out of the list to use it. This switch keeps its setting.', { host: searchBlocked.host })
-       : t('home.searchBlockedLevel', 'Unavailable: the ad blocker\u2019s Everything setting blocks {host}, which LG\u2019s search needs, so the search mark is hidden on Glasshouse Home. Set the ad blocker to Ads & telemetry or off to use it. This switch keeps its setting.', { host: searchBlocked.host });
+@@ -413,8 +413,14 @@ function renderHome() {
+     updateToggle(wakeBtn, { cls: on ? 'good' : 'idle', label: on ? t('common.on', 'On') : t('common.off', 'Off') });
+     wakeBtn.disabled = !homeWritable();
    }
 +  const fontSel = q('home-g6-font-sel');
 +  if (fontSel) {
@@ -369,7 +344,7 @@ index b160678a..e22907a7 100644
      const row = q(id + '-row');
      if (row) row.hidden = !st.supported.ok;
      const btn = q(id);
-@@ -1351,6 +1357,14 @@ function homeRowsBottom() {
+@@ -1665,6 +1671,14 @@ function homeRowsBottom() {
    homeSaveLayout({ rowsBottom: homeLayout.rowsBottom !== true });
  }
  
@@ -385,10 +360,10 @@ index b160678a..e22907a7 100644
    homeSaveLayout({ fade: homeLayout.fade !== true });
  }
 diff --git a/server/lib/home.js b/server/lib/home.js
-index 9d6e485f..dd9c9e68 100644
+index caea6667..7139d0e2 100644
 --- a/server/lib/home.js
 +++ b/server/lib/home.js
-@@ -64,6 +64,8 @@ var REMOTE_BATTERY_LOW = 20;
+@@ -65,6 +65,8 @@ var REMOTE_BATTERY_LOW = 20;
  var REMOTE_BATTERY_STEPS = ['high', 'mid', 'low'];
  // The live preview beside the clock: 356x200, 512x288 or 640x360 on the 1920x1080 view.
  var PREVIEW_SIZES = ['small', 'medium', 'large'];
@@ -397,7 +372,7 @@ index 9d6e485f..dd9c9e68 100644
  // Each kind of motion on the view, on unless switched off: the wallpaper's
  // slow drift and its cross-fade between parts of the day, rows easing to the
  // chosen tile, and Recent apps, search and the folder sliding in.
-@@ -494,6 +496,9 @@ function defaults() {
+@@ -529,6 +531,9 @@ function defaults() {
      wallShuffleMinutes: 10,
      // The rows centred below the top strip, or along the bottom as on LG's Home.
      rowsBottom: false,
@@ -407,16 +382,16 @@ index 9d6e485f..dd9c9e68 100644
      // standard, or alternative: a smaller clock on the right, and the rows
      // as rounded, translucent tiles without their titles.
      view: 'standard',
-@@ -595,6 +600,8 @@ function normalise(raw) {
-   d.weather = WEATHER_SOURCES.indexOf(raw.weather) !== -1 ? raw.weather : raw.showWeather === false ? 'off' : 'ha';
+@@ -643,6 +648,8 @@ function normalise(raw) {
    d.weatherPlace = weatherPlaceOf(raw.weatherPlace);
    d.rowsBottom = raw.rowsBottom === true;
+   d.reopenAfterWake = raw.reopenAfterWake !== false;
 +  d.g6CustomLayout = raw.g6CustomLayout === true;
 +  d.g6Font = G6_FONTS.indexOf(raw.g6Font) !== -1 ? raw.g6Font : 'system';
    d.view = raw.view === 'alternative' ? 'alternative' : 'standard';
    d.previewAlways = raw.previewAlways === true;
    d.previewInTile = raw.previewInTile === true;
-@@ -786,6 +793,8 @@ function setLayout(body, cb) {
+@@ -863,6 +870,8 @@ function setLayout(body, cb) {
      livePreview: typeof body.livePreview === 'boolean' ? body.livePreview : c.livePreview,
      showClock: typeof body.showClock === 'boolean' ? body.showClock : c.showClock,
      rowsBottom: typeof body.rowsBottom === 'boolean' ? body.rowsBottom : c.rowsBottom,
@@ -425,20 +400,34 @@ index 9d6e485f..dd9c9e68 100644
      view: body.view !== undefined ? body.view : c.view,
      showLastOn: typeof body.showLastOn === 'boolean' ? body.showLastOn : c.showLastOn,
      showAppCount: typeof body.showAppCount === 'boolean' ? body.showAppCount : c.showAppCount,
-@@ -937,7 +946,7 @@ function layoutOf(c) {
+@@ -1020,7 +1029,7 @@ function layoutOf(c) {
      excludedRecents: c.excludedRecents,
      searchHintSeen: c.searchHintSeen, picture: c.picture, livePreview: c.livePreview, search: c.search, recommended: c.recommended,
      fade: c.fade, wallDrift: c.wallDrift, wallCrossfade: c.wallCrossfade, smoothScroll: c.smoothScroll, slidePanels: c.slidePanels,
--    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, view: c.view,
-+    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, g6CustomLayout: c.g6CustomLayout, g6Font: c.g6Font, view: c.view,
-     showLastOn: c.showLastOn, showAppCount: c.showAppCount, showAppLabels: c.showAppLabels, showCec: c.showCec, showTvLogos: c.showTvLogos, showPointer: c.showPointer, weather: c.weather, weatherPlace: c.weatherPlace, previewAlways: c.previewAlways, previewInTile: c.previewInTile, previewSize: c.previewSize, previewSound: c.previewSound, wallAnim: c.wallAnim,
+-    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, appCards: c.appCards, focusPulse: c.focusPulse, navSound: c.navSound, ownSound: ownSoundInfo(), cardFade: c.cardFade, appIcons: c.appIcons, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, view: c.view,
++    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, appCards: c.appCards, focusPulse: c.focusPulse, navSound: c.navSound, ownSound: ownSoundInfo(), cardFade: c.cardFade, appIcons: c.appIcons, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, g6CustomLayout: c.g6CustomLayout, g6Font: c.g6Font, view: c.view,
+     showLastOn: c.showLastOn, showAppCount: c.showAppCount, showAppLabels: c.showAppLabels, showCec: c.showCec, showTvLogos: c.showTvLogos, showPointer: c.showPointer, reopenAfterWake: c.reopenAfterWake, weather: c.weather, weatherPlace: c.weatherPlace, previewAlways: c.previewAlways, previewInTile: c.previewInTile, previewSize: c.previewSize, previewSound: c.previewSound, wallAnim: c.wallAnim,
      remoteBattery: c.remoteBattery,
      animTheme: c.animTheme, animSky: c.animSky, animLight: c.animLight, animThemes: ANIM_THEMES,
+diff --git a/server/lib/lgsettings.js b/server/lib/lgsettings.js
+index 4505ff45..29cb8480 100644
+--- a/server/lib/lgsettings.js
++++ b/server/lib/lgsettings.js
+@@ -229,6 +229,9 @@ var ROWS = [
+   picture({ id: 'brightness', group: 'brightness', key: 'brightness', type: 'number', min: 0, max: 100,
+     title: msg('srv.lgs.brightness', 'Black level'),
+     desc: msg('srv.lgs.brightness.desc', 'How bright the darkest parts of the picture are. Too high greys out black; too low hides shadow detail. LG calls this Screen Brightness on some TVs.') }),
++  picture({ id: 'nearBlackDetail', group: 'brightness', key: 'nearBlackDetail', type: 'number', min: -10, max: 10,
++    title: msg('srv.lgs.nearBlackDetail', 'Near black detail'),
++    desc: msg('srv.lgs.nearBlackDetail.desc', 'Lifts or deepens the shades just above black, without moving black itself. Raise it to see into shadows.') }),
+   picture({ id: 'peakBrightness', group: 'brightness', key: 'peakBrightness', type: 'choice',
+     choices: [lmh('off'), lmh('low'), lmh('medium'), lmh('high')],
+     title: msg('srv.lgs.peakBrightness', 'Peak brightness'),
 diff --git a/test/test-home.js b/test/test-home.js
-index 8fca9f23..2954f6af 100644
+index 04987d94..8dd9899c 100644
 --- a/test/test-home.js
 +++ b/test/test-home.js
-@@ -2976,6 +2976,29 @@ step('Alternative View is off until chosen, saved, and anything but alternative
+@@ -3187,6 +3187,29 @@ step('Alternative View is off until chosen, saved, and anything but alternative
    });
  });
  

@@ -33,10 +33,14 @@ Below the strip:
 - Rows (`#rows`) have 64px side offsets.
 - The Guide (`#guide`) starts below the strip, with 64px side margins; it shows 4 channel rows and scrolls the rest.
 - Input tiles and Internet TV tiles are 384×216. App tiles are 216×216 (stock 168 wide, about 181 tall), with the same padding as the other tiles and the icon and name centred. Broadcast channel tiles keep their stock size.
-- More apps: the same app tiles, 16px apart across and down, seven to a line (stock: nine, 8px across and 14px down); `FOLDER_COLS` is read through `folderCols()` so the arrow keys follow the seven columns.
+- More apps: the same app tiles, 16px apart across and down, seven to a line (stock: nine, 8px across and 14px down); Glasshouse measures the columns as laid out, so the arrow keys follow the seven.
 - Guide is the first Internet TV tile.
 
 Alternative View keeps its own clock and input tiles.
+
+## Near Black Detail setting
+
+The patch also adds a `nearBlackDetail` row (LG's Near black detail, -10 to 10, per input and picture mode) to Glasshouse's picture settings in `server/lib/lgsettings.js`, next to Black Level, so the dashboard and Picture Panel can read and set it.
 
 ## Font
 

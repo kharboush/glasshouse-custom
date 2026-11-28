@@ -135,6 +135,11 @@ body.pinned #info{margin-bottom:6px}
     { id: 'colorTemperature', label: 'Color Temperature', kind: 'temp' },
     { id: 'sharpness', label: 'Sharpness', kind: 'range' },
     { id: 'truMotionMode', rec: 'Turn it on for sports and fast action.', label: 'TruMotion', kind: 'choice' },
+    { id: 'nearBlackDetail', rec: '0 keeps shadows as graded. Raise it to see into dark scenes.', label: 'Near Black Detail', kind: 'range' },
+    { id: 'smoothGradation', rec: 'Low hides banding in skies without softening detail.', label: 'Smooth Gradation', kind: 'choice' },
+    { id: 'noiseReduction', rec: 'Off for clean sources. Low for grainy ones.', label: 'Noise Reduction', kind: 'choice' },
+    { id: 'superResolution', rec: 'Off for 4K. Low helps HD and streaming.', label: 'Super Resolution', kind: 'choice' },
+    { id: 'colorGamut', rec: 'Auto follows the source. Native oversaturates SDR.', label: 'Color Gamut', kind: 'choice', names: { auto: 'Auto', 'dci-p3': 'DCI-P3' } },
     { id: 'allSettings', tip: "Opens LG's full Settings and closes the panel.", label: 'All Settings', kind: 'link', action: 'settings' },
     { id: 'pin', tip: 'Shows only the signal info, creeping it slowly back and forth so it does not burn in. OK brings the panel back.', label: 'Pin Overlay', kind: 'link', action: 'pin' }
   ];
@@ -296,7 +301,7 @@ body.pinned #info{margin-bottom:6px}
 
   // Game Genre is only listed in a game picture mode (game, HDR game, Dolby Vision game), right under
   // Picture Mode, pushing every row after it down a place; the pages are counted afresh each time.
-  var PAGE_ROWS = 5, PAGES = 3;
+  var PAGE_ROWS = 5, PAGES = 4;
   function isGameMode() { return !!(ctl[0].row && /game/i.test(String(ctl[0].row.value))); }
   function layout() {
     var n = 0;
@@ -309,7 +314,7 @@ body.pinned #info{margin-bottom:6px}
     if (!c.row) return false;
     return true;
   }
-  // Up and Down run through all twelve rows, so going past a page's last row turns to the next
+  // Up and Down run through all the rows, so going past a page's last row turns to the next
   // page and past its first to the one before, wrapping at both ends.
   function turn(d) {
     var p = (page + d + PAGES) % PAGES;
