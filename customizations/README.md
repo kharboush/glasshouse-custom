@@ -31,6 +31,7 @@ Below the strip:
 
 - The strip, the Guide and the rows follow the preview's height. With a Large preview the strip is 602px tall, the Guide starts at 612px and the rows at 720px; Medium moves them up 108px, Small 216px.
 - Rows (`#rows`) have 64px side offsets.
+- The news strip (`#news`) runs 64px from each side, in line with the rows (stock: 112px).
 - The Guide (`#guide`) starts below the strip, with 64px side margins; it shows 4 channel rows and scrolls the rest.
 - Input tiles and Internet TV tiles are 384×216. App tiles are 216×216 (stock 168 wide, about 181 tall), with the same padding as the other tiles and the icon and name centred. Broadcast channel tiles keep their stock size.
 - More apps: the same app tiles, 16px apart across and down, seven to a line (stock: nine, 8px across and 14px down); Glasshouse measures the columns as laid out, so the arrow keys follow the seven.
