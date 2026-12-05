@@ -1,17 +1,17 @@
 diff --git a/docs/dashboard/home.md b/docs/dashboard/home.md
-index 62d31c40..92d5d488 100644
+index 2ce13c25..eedb5ed3 100644
 --- a/docs/dashboard/home.md
 +++ b/docs/dashboard/home.md
-@@ -310,7 +310,7 @@ The Home tab's **Home customisation** section holds what applies to whichever Ho
+@@ -322,7 +322,7 @@ The Home tab's **Home customisation** section holds what applies to whichever Ho
  
  * While Glasshouse Home is on:
-     * **Starting up:** Open Home at power-on, Reopen Home after a wake, Hide LG's Home while the TV starts.
--    * **Layout:** Alternative View, Rows along the bottom.
-+    * **Layout:** Alternative View, Spotlight View, Spotlight View font, Rows along the bottom.
+     * **Starting up:** Open Home at power-on, Unresponsive remote control after a wake, Hide LG's Home while the TV starts.
+-    * **Layout:** Alternative View, Rows along the bottom, Centre the rows, Clock position, Icon shape.
++    * **Layout:** Alternative View, Spotlight View, Spotlight View font, Rows along the bottom, Centre the rows, Clock position, Icon shape.
      * **Shown on Home:** Clock and date, Last watched, App count, App labels, Apps as cards, Card transparency, Pulse on the app in focus, Sound when moving with the buttons, Sound when moving with the pointer, Weather, Remote battery, Picture details, CEC addresses.
      * **Live preview:** Live preview, with Preview sound, Keep the preview on, Preview in the tile and Preview size once it is on.
      * **Search.**
-@@ -332,6 +332,8 @@ The **Layout** section configures the on-screen placement of rows and status ele
+@@ -353,6 +353,8 @@ The **Layout** section configures the on-screen placement of rows and status ele
  
      ![Glasshouse Home with the clock off and the rows along the bottom](../screenshots/home-bottom.jpg)
  
@@ -21,10 +21,10 @@ index 62d31c40..92d5d488 100644
  
      ![Glasshouse Home in Alternative View with the rows along the bottom](../screenshots/home-alternative.jpg)
 diff --git a/docs/dashboard/internet-tv.md b/docs/dashboard/internet-tv.md
-index e6604ca4..1b1fa5f1 100644
+index 4cb89321..1b886809 100644
 --- a/docs/dashboard/internet-tv.md
 +++ b/docs/dashboard/internet-tv.md
-@@ -99,7 +99,7 @@ When opening a channel from the Internet TV row or live preview, playback opens
+@@ -114,7 +114,7 @@ The row can be moved above or below Internet TV's, or hidden, with the others un
  
  ## Electronic Programme Guide (EPG)
  
@@ -34,10 +34,10 @@ index e6604ca4..1b1fa5f1 100644
  ![The guide on a C2: BBC News on BBC Two in focus and previewing at the top, and the lineup's channels with their logos down the left over two and a half hours](../screenshots/iptv-home-guide.jpg)
  
 diff --git a/scripts/check-dashboards.js b/scripts/check-dashboards.js
-index ce981327..86c63db8 100755
+index 0515a3c5..8aec9b72 100755
 --- a/scripts/check-dashboards.js
 +++ b/scripts/check-dashboards.js
-@@ -1568,6 +1568,75 @@ async function visitHomePreviewOptions(browser, base, problems) {
+@@ -1664,6 +1664,75 @@ async function visitHomePreviewOptions(browser, base, problems) {
    await page.close();
  }
  
@@ -113,17 +113,17 @@ index ce981327..86c63db8 100755
  // Each animated background draws, the pictures step aside, and Off puts them back.
  async function visitHomeAnimations(browser, base, problems) {
    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-@@ -5476,7 +5545,7 @@ function groups(web, tv) {
-     { job: 'tabs', tabs: web.map(t => ({ path: '/?tab=' + t, label: 'web ' + t })), visits: [visitHomeAnimations, visitHuesyncSettings, visitInputsAndRemote, visitBrightnessKeySettings, visitRemoteFolding, visitAdblockCards, visitSaverEntitySlots, visitRemoteView, visitRemoteMotion] },
+@@ -5683,7 +5752,7 @@ function groups(web, tv) {
+     { job: 'tabs', tabs: web.map(t => ({ path: '/?tab=' + t, label: 'web ' + t })), visits: [visitHomeAnimations, visitHuesyncSettings, visitInputsAndRemote, visitKeyboardKeys, visitBrightnessKeySettings, visitRemoteFolding, visitAdblockCards, visitSaverEntitySlots, visitRemoteView, visitRemoteMotion, visitRemoteThenMenu] },
      { job: 'tabs', tabs: tv.map(t => ({ path: '/assets/dashboard.html?tab=' + t, label: 'TV ' + t })),
        visits: [visitTvDashboard, visitTvAudio, visitTvPictureWrites, visitPictureUnavailable, visitTvNonOled, visitTvHuesync] },
--    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarHaTile, visitHomeBarBesideHome, visitHomeBarScroll, visitHaBar, visitHomeHaRow, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
-+    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomeG6Layout, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarHaTile, visitHomeBarBesideHome, visitHomeBarScroll, visitHaBar, visitHomeHaRow, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
+-    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarHaTile, visitHomeBarBesideHome, visitHomeBarScroll, visitHaBar, visitHomeHaRow, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeTopOrder, visitHomeTopOrderSetting, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
++    { job: 'home', tabs: [], visits: [visitHomePicture, visitHomePreview, visitHomePreviewOptions, visitHomeG6Layout, visitHomePreviewWebos4, visitHomePreviewSize, visitHomePreviewSizeDetails, visitInputBarBehindHome, visitInputBarSwitchOnOk, visitHomeBarPrewarm, visitHomeBarIconsReady, visitHomeBarTiles, visitHomeBarHaTile, visitHomeBarBesideHome, visitHomeBarScroll, visitHaBar, visitHomeHaRow, visitHomeUpDown, visitHomeFolderKeys, visitHomePointerOff, visitHomeOrder, visitHomeAvailability, visitHomeSearch, visitHomeWeather, visitHomeTopOrder, visitHomeTopOrderSetting, visitHomeWeatherSetting, visitHomeRemoteBattery, visitHomeRemoteBatterySetting] },
      { job: 'home', tabs: [], visits: [visitHomeArrangement, visitHomeVisibility, visitHomeColours, visitHomeInputsEditor, visitHomeEditor,
        visitHomeRecentsHidden, visitHomeSaverWake, visitHomeUploads, visitHomeShuffle, visitHomeLauncher, visitHomeReadiness, visitAudioOverride, visitHomeRecents, visitHomeGuide,
        visitHomeFadeAndInputs, visitHomeReturnOnce] },
 diff --git a/server/assets/dashboard.html b/server/assets/dashboard.html
-index 814ea50f..10f667f0 100644
+index a5a29cfa..2c716c51 100644
 --- a/server/assets/dashboard.html
 +++ b/server/assets/dashboard.html
 @@ -1345,6 +1345,14 @@ function glasshouseHomeRows(d) {
@@ -138,10 +138,10 @@ index 814ea50f..10f667f0 100644
 +             act: can ? 'homeG6Font' : null,
 +             press: t('tv.press.change', 'Press OK to change'),
 +             hint: t('home.g6FontDesc', 'The typeface Home uses while Spotlight View is on.') });
-     var altOn = d.layout.view === 'alternative';
-     r.push({ label: t('home.alternative', 'Alternative View'),
-              value: altOn ? t('common.on', 'On') : t('common.off', 'Off'), cls: altOn ? 'on' : 'off',
-@@ -3655,6 +3663,10 @@ function activate() {
+     r.push(homeSwitchRow(d, 'centerRows', t('home.centerRows', 'Centre the rows'), t('home.centerRowsDesc', 'The apps and inputs of a row that fits on the screen sit in the middle of it, rather than from the left. A longer row still starts at the left.'), 'homeShow', d.layout.centerRows === true));
+     // Where the clock sits; OK steps through them.
+     var clockPositions = { auto: t('home.clockPosition.auto', 'Default'), left: t('home.clockPosition.left', 'Left'), center: t('home.clockPosition.center', 'Centre'), right: t('home.clockPosition.right', 'Right') };
+@@ -3675,6 +3683,10 @@ function activate() {
        return homeLayout({ search: !r.on });
      case 'homeAlternative':
        return homeLayout({ view: r.on ? 'standard' : 'alternative' });
@@ -153,7 +153,7 @@ index 814ea50f..10f667f0 100644
        var wxOrder = ['off', 'ha', 'internet'];
        var wxAt = wxOrder.indexOf((homeData && homeData.layout && homeData.layout.weather) || 'ha');
 diff --git a/server/assets/home.html b/server/assets/home.html
-index e8f42495..af980f87 100644
+index cb46ff24..1bc27891 100644
 --- a/server/assets/home.html
 +++ b/server/assets/home.html
 @@ -17,6 +17,14 @@
@@ -171,7 +171,7 @@ index e8f42495..af980f87 100644
  *{margin:0;padding:0;box-sizing:border-box}
  html,body{height:100%;background:#000;overflow:hidden}
  body{font-family:'Manrope',sans-serif;color:#ece7df;-webkit-font-smoothing:antialiased;cursor:default}
-@@ -258,6 +266,78 @@ html.resting #wall .layer{-webkit-animation-play-state:paused;animation-play-sta
+@@ -253,6 +261,78 @@ body{font-family:'Manrope',sans-serif;color:#ece7df;-webkit-font-smoothing:antia
  .rows-bottom #rows:before{-webkit-flex:0 0 auto;flex:0 0 auto;height:100%}
  .rows-bottom #rows:after{-webkit-flex:0 0 0;flex:0 0 0}
  
@@ -250,16 +250,16 @@ index e8f42495..af980f87 100644
  /* Alternative View (#999): a smaller clock on the right, Last watched to its
     left, and the rows as rounded, translucent tiles, titled only while arranging. */
  .alternative #now{padding:0 90px}
-@@ -932,7 +1012,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -778,7 +858,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    // The remote's keys as webOS reports them to a page.
-   var KEY = { left: 37, up: 38, right: 39, down: 40, ok: 13, back: 461, red: 403, green: 404, yellow: 405,
+   var KEY = { left: 37, up: 38, right: 39, down: 40, ok: 13, back: 461, red: 403, green: 404, yellow: 405, blue: 406,
      chUp: 33, chDown: 34, info: 457, play: 415, pause: 19, stop: 413 };
 -  // The Internet TV row's last tile while it has channels: the guide.
 +  // The guide is the Internet TV row's last tile, or its first in the G6 layout.
    var GUIDE_TILE = 'iptv-guide';
    // Internet TV's Add channels tile: last in its row while arranging, and the row's only tile while it is empty.
    var ADD_TILE = 'iptv-add';
-@@ -1041,6 +1121,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -1052,6 +1132,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    function dateText(d) {
      var lang = (window.I18N && I18N.lang) ? I18N.lang() : 'en';
      var loc = lang === 'en' ? 'en-US' : lang;
@@ -269,7 +269,7 @@ index e8f42495..af980f87 100644
      function part(opts) {
        try { return d.toLocaleDateString(loc, opts); } catch (e) { return ''; }
      }
-@@ -1149,7 +1232,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -1189,7 +1272,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
      if (kind === 'iptv' && data.sources && data.sources.iptv && (state.arranging || (!out.length && !hasLineup))) {
        out.push({ id: ADD_TILE, add: true, name: t('home.tv.addTitle', 'Add channels') });
      } else if (kind === 'iptv' && (out.length || hasLineup) && !state.arranging) {
@@ -280,7 +280,7 @@ index e8f42495..af980f87 100644
      }
      return out;
    }
-@@ -3018,6 +3103,8 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -3093,6 +3178,8 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    // Medium or Large beside the clock; in the tile, the tile sets its size.
    function previewSizeClass() {
      if (!layout || layout.livePreview !== true || layout.previewInTile === true) return '';
@@ -289,20 +289,20 @@ index e8f42495..af980f87 100644
      return layout.previewSize === 'medium' ? ' pv-medium' : layout.previewSize === 'large' ? ' pv-large' : '';
    }
  
-@@ -3025,7 +3112,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
-     $('stage').className = (state.arranging ? 'arranging' : '') + (recents.open ? ' recents' : '') +
+@@ -3130,7 +3217,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
        (finder.open ? ' finding' : '') + (finder.typing ? ' typing' : '') + (searchOn() ? '' : ' no-search') + (folder.open ? ' folder' : '') +
        (!layout || layout.showClock === false ? ' no-clock' : '') + (layout && layout.rowsBottom === true ? ' rows-bottom' : '') +
+       (layout && layout.centerRows === true ? ' center-rows' : '') + clockPositionClass() + iconShapeClass() +
 -      (layout && layout.view === 'alternative' ? ' alternative' : '') + (layout && layout.showAppLabels === false ? ' no-app-labels' : '') +
 +      (layout && layout.view === 'alternative' ? ' alternative' : '') + (layout && layout.g6CustomLayout === true ? ' g6-custom g6-font-' + (layout.g6Font || 'system') + ' g6-pv-' + (layout.previewSize || 'small') : '') + (layout && layout.showAppLabels === false ? ' no-app-labels' : '') +
        (cardsOn() ? ' cards' : '') + (layout && layout.focusPulse === true ? ' pulse' : '') +
-       (player.open ? ' playing' : '') + (adder.open ? ' adding' : '') +
-       (adder.open && adder.typing ? ' adtyping' : '') + (guide.open ? ' guiding' : '') + previewSizeClass() +
+       (iptv.player.open ? ' playing' : '') + (iptv.adder.open ? ' adding' : '') +
+       (iptv.adder.open && iptv.adder.typing ? ' adtyping' : '') + (iptv.guide.open ? ' guiding' : '') + previewSizeClass() +
 diff --git a/server/assets/ui.html b/server/assets/ui.html
-index 13bb5684..699120ab 100644
+index 5fb0b573..18cfc5f2 100644
 --- a/server/assets/ui.html
 +++ b/server/assets/ui.html
-@@ -1656,6 +1656,25 @@
+@@ -1801,6 +1801,25 @@
        </div>
        <div class="prot-status"><button type="button" class="pill idle" id="home-alternative" onclick="homeAlternative()">&mdash;</button></div>
      </div>
@@ -329,12 +329,12 @@ index 13bb5684..699120ab 100644
        <div class="prot-main">
          <div class="prot-title" data-t="home.rowsBottom">Rows along the bottom</div>
 diff --git a/server/assets/ui/home.js b/server/assets/ui/home.js
-index 1a3d38b8..f9904250 100644
+index 369f7ba5..86638d03 100644
 --- a/server/assets/ui/home.js
 +++ b/server/assets/ui/home.js
-@@ -427,8 +427,14 @@ function renderHome() {
-     updateToggle(wakeBtn, { cls: on ? 'good' : 'idle', label: on ? t('common.on', 'On') : t('common.off', 'Off') });
-     wakeBtn.disabled = !homeWritable();
+@@ -446,8 +446,14 @@ function renderHome() {
+     wakeSel.value = choice === 'reopen' || choice === 'focus' ? choice : 'off';
+     wakeSel.disabled = !homeWritable();
    }
 +  const fontSel = q('home-g6-font-sel');
 +  if (fontSel) {
@@ -343,13 +343,13 @@ index 1a3d38b8..f9904250 100644
 +    fontSel.disabled = !homeWritable();
 +  }
    // Fading, as Picture details.
--  [['home-fade', 'fade'], ['home-rows-bottom', 'rowsBottom']].forEach(([id, field]) => {
-+  [['home-fade', 'fade'], ['home-g6-custom-layout', 'g6CustomLayout'], ['home-rows-bottom', 'rowsBottom']].forEach(([id, field]) => {
+-  [['home-fade', 'fade'], ['home-rows-bottom', 'rowsBottom'], ['home-center-rows', 'centerRows']].forEach(([id, field]) => {
++  [['home-fade', 'fade'], ['home-g6-custom-layout', 'g6CustomLayout'], ['home-rows-bottom', 'rowsBottom'], ['home-center-rows', 'centerRows']].forEach(([id, field]) => {
      const row = q(id + '-row');
      if (row) row.hidden = !st.supported.ok;
      const btn = q(id);
-@@ -2178,6 +2184,14 @@ function homeRowsBottom() {
-   homeSaveLayout({ rowsBottom: homeLayout.rowsBottom !== true });
+@@ -2269,6 +2275,14 @@ function homeIconShape(value) {
+   homeSaveLayout({ iconShape: value });
  }
  
 +function homeG6Font(value) {
@@ -364,53 +364,53 @@ index 1a3d38b8..f9904250 100644
    homeSaveLayout({ fade: homeLayout.fade !== true });
  }
 diff --git a/server/lib/home.js b/server/lib/home.js
-index 5ea5b5d9..4050dd86 100644
+index 9f82c14d..170d6619 100644
 --- a/server/lib/home.js
 +++ b/server/lib/home.js
-@@ -78,6 +78,8 @@ var REMOTE_BATTERY_LOW = 20;
- var REMOTE_BATTERY_STEPS = ['high', 'mid', 'low'];
- // The live preview beside the clock: 356x200, 512x288 or 640x360 on the 1920x1080 view.
- var PREVIEW_SIZES = ['small', 'medium', 'large'];
+@@ -96,6 +96,8 @@ var PREVIEW_SIZES = ['small', 'medium', 'large'];
+ var CLOCK_POSITIONS = ['auto', 'left', 'center', 'right'];
+ // The outline of the apps' icons: auto is Glasshouse Home's own rounded square.
+ var ICON_SHAPES = ['auto', 'square', 'squircle', 'circle', 'leaf', 'arch', 'drop'];
 +// The font Spotlight View sets Home in: Glasshouse's own (no change), the TV's, or one bundled with the customisation.
 +var G6_FONTS = ['default', 'system', 'geist', 'inter'];
  // Each kind of motion on the view, on unless switched off: the wallpaper's
  // slow drift and its cross-fade between parts of the day, rows easing to the
  // chosen tile, and Recent apps, search and the folder sliding in.
-@@ -579,6 +581,9 @@ function defaults() {
-     wallShuffleMinutes: 10,
-     // The rows centred below the top strip, or along the bottom as on LG's Home.
-     rowsBottom: false,
+@@ -632,6 +634,9 @@ function defaults() {
+     clockPosition: 'auto',
+     // One of ICON_SHAPES.
+     iconShape: 'auto',
 +    // Additive G6 sizing, preview placement and Guide ordering over the stock view.
 +    g6CustomLayout: false,
 +    g6Font: 'system',
      // standard, or alternative: a smaller clock on the right, and the rows
      // as rounded, translucent tiles without their titles.
      view: 'standard',
-@@ -709,6 +714,8 @@ function normalise(raw) {
-   d.newsStyle = raw.newsStyle === 'scroll' ? 'scroll' : 'flip';
-   d.rowsBottom = raw.rowsBottom === true;
-   d.reopenAfterWake = raw.reopenAfterWake !== false;
+@@ -782,6 +787,8 @@ function normalise(raw) {
+   if (wakeFix === 'reopen' && raw.remoteWakeFixSettled !== true) wakeFix = 'focus';
+   if (WAKE_FIXES.indexOf(wakeFix) !== -1) d.remoteWakeFix = wakeFix;
+   d.remoteWakeFixSettled = true;
 +  d.g6CustomLayout = raw.g6CustomLayout === true;
 +  d.g6Font = G6_FONTS.indexOf(raw.g6Font) !== -1 ? raw.g6Font : 'system';
    d.view = raw.view === 'alternative' ? 'alternative' : 'standard';
    d.previewAlways = raw.previewAlways === true;
    d.previewInTile = raw.previewInTile === true;
-@@ -937,6 +944,8 @@ function setLayout(body, cb) {
-     livePreview: typeof body.livePreview === 'boolean' ? body.livePreview : c.livePreview,
-     showClock: typeof body.showClock === 'boolean' ? body.showClock : c.showClock,
-     rowsBottom: typeof body.rowsBottom === 'boolean' ? body.rowsBottom : c.rowsBottom,
+@@ -1013,6 +1020,8 @@ function setLayout(body, cb) {
+     centerRows: typeof body.centerRows === 'boolean' ? body.centerRows : c.centerRows,
+     clockPosition: body.clockPosition !== undefined ? body.clockPosition : c.clockPosition,
+     iconShape: body.iconShape !== undefined ? body.iconShape : c.iconShape,
 +    g6CustomLayout: typeof body.g6CustomLayout === 'boolean' ? body.g6CustomLayout : c.g6CustomLayout,
 +    g6Font: G6_FONTS.indexOf(body.g6Font) !== -1 ? body.g6Font : c.g6Font,
      view: body.view !== undefined ? body.view : c.view,
      showLastOn: typeof body.showLastOn === 'boolean' ? body.showLastOn : c.showLastOn,
      showAppCount: typeof body.showAppCount === 'boolean' ? body.showAppCount : c.showAppCount,
-@@ -1110,7 +1119,7 @@ function layoutOf(c) {
+@@ -1189,7 +1198,7 @@ function layoutOf(c) {
      searchHintSeen: c.searchHintSeen, picture: c.picture, livePreview: c.livePreview, search: c.search, recommended: c.recommended,
      haRow: c.haRow === true, haBarInHomeBar: c.haBarInHomeBar === true,
      fade: c.fade, wallDrift: c.wallDrift, wallCrossfade: c.wallCrossfade, smoothScroll: c.smoothScroll, slidePanels: c.slidePanels,
--    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, appCards: c.appCards, focusPulse: c.focusPulse, navSound: c.navSound, pointerSound: c.pointerSound, ownSound: ownSoundInfo(), cardFade: c.cardFade, appIcons: c.appIcons, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, view: c.view,
-+    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, appCards: c.appCards, focusPulse: c.focusPulse, navSound: c.navSound, pointerSound: c.pointerSound, ownSound: ownSoundInfo(), cardFade: c.cardFade, appIcons: c.appIcons, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, g6CustomLayout: c.g6CustomLayout, g6Font: c.g6Font, view: c.view,
-     showLastOn: c.showLastOn, showAppCount: c.showAppCount, showAppLabels: c.showAppLabels, showCec: c.showCec, showTvLogos: c.showTvLogos, showPointer: c.showPointer, reopenAfterWake: c.reopenAfterWake, weather: c.weather, weatherPlace: c.weatherPlace, info: c.info, infoLines: c.infoLines, board: c.board, boardStrip: c.boardStrip, news: c.news, newsFeeds: c.newsFeeds, newsSpeed: c.newsSpeed, newsStyle: c.newsStyle, previewAlways: c.previewAlways, previewInTile: c.previewInTile, previewSize: c.previewSize, previewSound: c.previewSound, wallAnim: c.wallAnim,
+-    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, appCards: c.appCards, focusPulse: c.focusPulse, navSound: c.navSound, pointerSound: c.pointerSound, ownSound: ownSoundInfo(), cardFade: c.cardFade, appIcons: c.appIcons, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, centerRows: c.centerRows, clockPosition: c.clockPosition, iconShape: c.iconShape, view: c.view,
++    darkening: c.darkening, hideUnused: c.hideUnused, showMediaServers: c.showMediaServers, deviceNames: devNamesNow(c.deviceNames), appNames: c.appNames, appCards: c.appCards, focusPulse: c.focusPulse, navSound: c.navSound, pointerSound: c.pointerSound, ownSound: ownSoundInfo(), cardFade: c.cardFade, appIcons: c.appIcons, inputBarTransparent: c.inputBarTransparent, inputBarSwitchOnOk: c.inputBarSwitchOnOk, showClock: c.showClock, rowsBottom: c.rowsBottom, g6CustomLayout: c.g6CustomLayout, g6Font: c.g6Font, centerRows: c.centerRows, clockPosition: c.clockPosition, iconShape: c.iconShape, view: c.view,
+     showLastOn: c.showLastOn, showAppCount: c.showAppCount, showAppLabels: c.showAppLabels, showCec: c.showCec, showTvLogos: c.showTvLogos, showPointer: c.showPointer, remoteWakeFix: c.remoteWakeFix, weather: c.weather, weatherPlace: c.weatherPlace, info: c.info, infoLines: c.infoLines, board: c.board, topOrder: c.topOrder, boardStrip: c.boardStrip, news: c.news, newsFeeds: c.newsFeeds, newsSpeed: c.newsSpeed, newsStyle: c.newsStyle, previewAlways: c.previewAlways, previewInTile: c.previewInTile, previewSize: c.previewSize, previewSound: c.previewSound, wallAnim: c.wallAnim,
      remoteBattery: c.remoteBattery,
      animTheme: c.animTheme, animSky: c.animSky, animLight: c.animLight, animThemes: ANIM_THEMES,
 diff --git a/server/lib/lgsettings.js b/server/lib/lgsettings.js
@@ -428,10 +428,10 @@ index 734296af..0f10ba8f 100644
      choices: [lmh('off'), lmh('low'), lmh('medium'), lmh('high')],
      title: msg('srv.lgs.peakBrightness', 'Peak brightness'),
 diff --git a/test/test-home.js b/test/test-home.js
-index fa8e80c7..6f90103c 100644
+index 45991613..64c87727 100644
 --- a/test/test-home.js
 +++ b/test/test-home.js
-@@ -3492,6 +3492,29 @@ step('Alternative View is off until chosen, saved, and anything but alternative
+@@ -3773,6 +3773,29 @@ step('Alternative View is off until chosen, saved, and anything but alternative
    });
  });
  
@@ -458,6 +458,6 @@ index fa8e80c7..6f90103c 100644
 +  });
 +});
 +
- step('live preview stays off until switched on, and is saved', function (done) {
+ step('the rows are centred only when switched on, and saved', function (done) {
    start(null);
-   assert.strictEqual(home.layout().livePreview, false);
+   assert.strictEqual(home.layout().centerRows, false);

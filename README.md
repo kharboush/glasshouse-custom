@@ -2,7 +2,7 @@
 
 LG G6 Home custom layout for [Glasshouse](https://github.com/rorygallagher2024/glasshouse), kept as an update-safe patch behind a **Spotlight View** toggle in Home settings.
 
-Built against Glasshouse 0.163.1 (upstream commit `8c0ee2d`).
+Built against Glasshouse 0.165.1 (upstream commit `24bf3ee`).
 
 ## Use
 
