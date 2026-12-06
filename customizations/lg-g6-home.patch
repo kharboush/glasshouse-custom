@@ -152,8 +152,48 @@ index a5a29cfa..2c716c51 100644
      case 'homeWeather':
        var wxOrder = ['off', 'ha', 'internet'];
        var wxAt = wxOrder.indexOf((homeData && homeData.layout && homeData.layout.weather) || 'ha');
+diff --git a/server/assets/home-iptv-ui.js b/server/assets/home-iptv-ui.js
+index 5aadbf7a..10d5e36c 100644
+--- a/server/assets/home-iptv-ui.js
++++ b/server/assets/home-iptv-ui.js
+@@ -1300,6 +1300,10 @@
+      * channel. The groups are tabs above, reached by Up from the first row.
+      */
+     var GUIDE_SPAN_MS = 150 * 60000, HALF_HOUR = 30 * 60000, GUIDE_LANE_PX = 1396, GUIDE_ROW_PX = 79;
++    // The guide's side margin: 112px, or 64px in Spotlight View. The lane fills what the margins
++    // and the 300px channel column leave of the 1920px page (1396px with the stock margins).
++    function guideEdge() { return / g6-custom\b/.test(' ' + $('stage').className) ? 64 : 112; }
++    function fitGuideLane() { GUIDE_LANE_PX = 1920 - 2 * guideEdge() - 300; }
+     var GUIDE_BACK_MS = 2 * 3600000, GUIDE_AHEAD_MS = 24 * 3600000;
+     // byDay[id][day]: a channel's programmes from one day file. days[id@day]:
+     // 'loading', 'done', or the time a request failed, to try again a minute on.
+@@ -1439,6 +1443,7 @@
+     }
+ 
+     function renderRecordings() {
++      fitGuideLane();
+       $('gTimes').innerHTML = '';
+       $('gNow').style.display = 'none';
+       recFocus = Math.max(0, Math.min(recFocus, recs.length - 1));
+@@ -1617,6 +1622,7 @@
+     }
+ 
+     function renderGuide() {
++      fitGuideLane();
+       var now = Date.now(), k = GUIDE_LANE_PX / GUIDE_SPAN_MS;
+       var tabs = $('gTabs');
+       tabs.className = guide.tabs ? 'focus' : '';
+@@ -1662,7 +1668,7 @@
+       wireGlyphs($('gBody'));
+       var nowX = (now - guide.start) * k;
+       $('gNow').style.display = nowX >= 0 && nowX <= GUIDE_LANE_PX ? 'block' : 'none';
+-      $('gNow').style.left = Math.round(112 + 300 + nowX) + 'px';
++      $('gNow').style.left = Math.round(guideEdge() + 300 + nowX) + 'px';
+       renderNow();
+       followPreview();
+     }
 diff --git a/server/assets/home.html b/server/assets/home.html
-index cb46ff24..f9c86759 100644
+index cb46ff24..335f20eb 100644
 --- a/server/assets/home.html
 +++ b/server/assets/home.html
 @@ -17,6 +17,14 @@
@@ -171,7 +211,7 @@ index cb46ff24..f9c86759 100644
  *{margin:0;padding:0;box-sizing:border-box}
  html,body{height:100%;background:#000;overflow:hidden}
  body{font-family:'Manrope',sans-serif;color:#ece7df;-webkit-font-smoothing:antialiased;cursor:default}
-@@ -253,6 +261,79 @@ body{font-family:'Manrope',sans-serif;color:#ece7df;-webkit-font-smoothing:antia
+@@ -253,6 +261,80 @@ body{font-family:'Manrope',sans-serif;color:#ece7df;-webkit-font-smoothing:antia
  .rows-bottom #rows:before{-webkit-flex:0 0 auto;flex:0 0 auto;height:100%}
  .rows-bottom #rows:after{-webkit-flex:0 0 0;flex:0 0 0}
  
@@ -245,13 +285,14 @@ index cb46ff24..f9c86759 100644
 +.g6-custom.g6-pv-small #rows{top:504px}
 +.g6-custom .row h2{padding:0 64px}
 +.g6-custom #news{left:64px;right:64px}
++.g6-custom #gHint{right:64px}
 +.g6-custom .wrap{margin:0 42px}
 +.g6-custom .slot{margin:0 64px}
 +
  /* Alternative View (#999): a smaller clock on the right, Last watched to its
     left, and the rows as rounded, translucent tiles, titled only while arranging. */
  .alternative #now{padding:0 90px}
-@@ -778,7 +859,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -778,7 +860,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    // The remote's keys as webOS reports them to a page.
    var KEY = { left: 37, up: 38, right: 39, down: 40, ok: 13, back: 461, red: 403, green: 404, yellow: 405, blue: 406,
      chUp: 33, chDown: 34, info: 457, play: 415, pause: 19, stop: 413 };
@@ -260,7 +301,7 @@ index cb46ff24..f9c86759 100644
    var GUIDE_TILE = 'iptv-guide';
    // Internet TV's Add channels tile: last in its row while arranging, and the row's only tile while it is empty.
    var ADD_TILE = 'iptv-add';
-@@ -1052,6 +1133,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -1052,6 +1134,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    function dateText(d) {
      var lang = (window.I18N && I18N.lang) ? I18N.lang() : 'en';
      var loc = lang === 'en' ? 'en-US' : lang;
@@ -270,7 +311,7 @@ index cb46ff24..f9c86759 100644
      function part(opts) {
        try { return d.toLocaleDateString(loc, opts); } catch (e) { return ''; }
      }
-@@ -1189,7 +1273,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -1189,7 +1274,9 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
      if (kind === 'iptv' && data.sources && data.sources.iptv && (state.arranging || (!out.length && !hasLineup))) {
        out.push({ id: ADD_TILE, add: true, name: t('home.tv.addTitle', 'Add channels') });
      } else if (kind === 'iptv' && (out.length || hasLineup) && !state.arranging) {
@@ -281,7 +322,7 @@ index cb46ff24..f9c86759 100644
      }
      return out;
    }
-@@ -3093,6 +3179,8 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -3093,6 +3180,8 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
    // Medium or Large beside the clock; in the tile, the tile sets its size.
    function previewSizeClass() {
      if (!layout || layout.livePreview !== true || layout.previewInTile === true) return '';
@@ -290,7 +331,7 @@ index cb46ff24..f9c86759 100644
      return layout.previewSize === 'medium' ? ' pv-medium' : layout.previewSize === 'large' ? ' pv-large' : '';
    }
  
-@@ -3130,7 +3218,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
+@@ -3130,7 +3219,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
        (finder.open ? ' finding' : '') + (finder.typing ? ' typing' : '') + (searchOn() ? '' : ' no-search') + (folder.open ? ' folder' : '') +
        (!layout || layout.showClock === false ? ' no-clock' : '') + (layout && layout.rowsBottom === true ? ' rows-bottom' : '') +
        (layout && layout.centerRows === true ? ' center-rows' : '') + clockPositionClass() + iconShapeClass() +
