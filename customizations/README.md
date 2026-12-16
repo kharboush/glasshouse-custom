@@ -101,3 +101,7 @@ git diff --output=customizations/lg-g6-home.patch -- \
 ```
 
 Then copy the updated `customizations/` folder into a clone of <https://github.com/kharboush/glasshouse-custom>, commit and push, so the published copy stays current.
+
+## Volume bar
+
+On webOS 11 Glasshouse shows a sound system's volume in its own bar: a tall, rounded, pure white pill, which is glaring in HDR. The patch draws it like Picture Panel's box instead: square corners, near-black background, a 1px outline, Picture Panel's HDR text colour (`#8e8b86`), no number, 32px from the right edge, and a 180px track (stock: 460px). It is in `server/assets/inputbar-app/index.html`; the brightness bar is unchanged. The bar is an installed app, so after an update the file also has to go to `/media/developer/apps/usr/palm/applications/com.tvweb.inputbar/index.html`.
